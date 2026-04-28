@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KoLik Ku | Telur Masin Premium</title>
+  <style>
+    :root {
+      --primary: #d97706;
+      --primary-dark: #b45309;
+      --text: #1f2937;
+      --light: #fefce8;
+    }
+
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: #fffbeb;
+    }
+
+header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 1rem 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+.logo {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+.tagline {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      margin-top: 4px;
+    }
+
+.hero {
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://source.unsplash.com/random/1600x900/?salted-egg') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 120px 20px;
+    }
+
+.hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    }
+
+.hero p {
+      font-size: 1.4rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+
+.cta-button {
+      background: #fef08c;
+      color: #854d0e;
+      padding: 16px 40px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.4);
+    }
+
+.cta-button:hover {
+      background: #fefce8;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(217, 119, 6, 0.5);
+    }
+
+.section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+.section h2 {
+      text-align: center;
+      font-size: 2.4rem;
+      margin-bottom: 50px;
+      color: var(--primary-dark);
+    }
+
+.benefits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+.benefit-card {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+.benefit-card:hover {
+      transform: translateY(-10px);
+    }
+
+.benefit-card h3 {
+      color: var(--primary);
+      margin: 15px 0 10px;
+    }
+
+.pricing {
+      background: #fefce8;
+    }
+
+.tray-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+.tray-card {
+      background: white;
+      border: 2px solid #fcd34d;
+      border-radius: 16px;
+      padding: 25px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+.tray-card:hover, .tray-card.selected {
+      border-color: var(--primary);
+      transform: scale(1.05);
+      box-shadow: 0 15px 30px rgba(217, 119, 6, 0.2);
+    }
+
+.tray-card h3 {
+      font-size: 1.8rem;
+      color: #854d0e;
+    }
+
+.tray-card .price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 10px 0;
+    }
+
+.order-form {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      display: none;
+    }
+
+.order-form.active {
+      display: block;
+    }
+
+.form-group {
+      margin-bottom: 20px;
+    }
+
+label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #fcd34d;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+.total-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 20px 0;
+      text-align: center;
+    }
+
+.whatsapp-btn {
+      background: #25D366;
+      color: white;
+      width: 100%;
+      padding: 18px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+footer {
+      background: #451a03;
+      color: #fcd34d;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+.highlight {
+      background: #fef08c;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">KoLik Ku</div>
+    <div class="tagline">Telur Masin Premium • Sedap • Segar • Berkualiti</div>
+  </header>
+
+<section class="hero">
+    <h1>Telur Masin Paling Sedap di Sarawak!</h1>
+    <p>Telur itik masin pilihan terbaik. Kuning pekat, masin manis yang pas, sesuai untuk dimakan terus atau masak pelbagai menu.</p>
+    <button class="cta-button" onclick="document.getElementById('pricing-section').scrollIntoView({behavior: 'smooth'})">
+      Tempah Sekarang →
+    </button>
+  </section>
+
+<section class="section">
+    <h2>Mengapa Ramai Pilih <span class="highlight">KoLik Ku</span>?</h2>
+    <div class="benefits">
+      <div class="benefit-card">
+        <h3>✅ Telur Segar</h3>
+        <p>Diambil terus dari ladang, diproses dengan teliti setiap hari.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>✅ Kualiti Premium</h3>
+        <p>Kuning telur pekat, rasa masin manis yang seimbang.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>✅ Harga Borong</h3>
+        <p>Semakin banyak tray, semakin murah per biji.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>✅ Penghantaran Cepat</h3>
+        <p>Hantar ke seluruh Kuching & sekitar dalam masa 24 jam.</p>
+      </div>
+    </div>
+  </section>
+
+<section id="pricing-section" class="section pricing">
+    <h2>Pilih Jumlah Tray Anda</h2>
+
+<div class="tray-options" id="tray-options">
+      <!-- JavaScript akan isi tray di sini -->
+    </div>
+
+<!-- Borang Tempahan -->
+    <div class="order-form" id="order-form">
+      <h2 style="text-align:center; margin-bottom:30px;">Borang Tempahan</h2>
+
+<div class="form-group">
+        <label>Jumlah Tray Dipilih</label>
+        <input type="text" id="selected-tray" readonly>
+      </div>
+
+<div class="form-group">
+        <label>Nama Penuh</label>
+        <input type="text" id="nama" placeholder="Nama anda" required>
+      </div>
+
+<div class="form-group">
+        <label>No. Telefon WhatsApp</label>
+        <input type="tel" id="telefon" placeholder="0123456789" required>
+      </div>
+
+<div class="form-group">
+        <label>Alamat Penghantaran</label>
+        <textarea id="alamat" rows="3" placeholder="Alamat lengkap beserta poskod" required></textarea>
+      </div>
+
+<div class="form-group">
+        <label>Catatan (Optional)</label>
+        <textarea id="catatan" rows="2" placeholder="Contoh: Tolong letak dalam kotak yang kuat"></textarea>
+      </div>
+
+<div class="total-price">
+        Jumlah Bayaran: RM <span id="total-amount">0</span>
+      </div>
+
+<button onclick="hantarKeWhatsApp()" class="whatsapp-btn">
+        <span>Tempah Sekarang melalui WhatsApp</span>
+      </button>
+
+<p style="text-align:center; margin-top:15px; font-size:0.9rem; color:#666;">
+        Anda akan diarahkan ke WhatsApp untuk sahkan tempahan
+      </p>
+    </div>
+  </section>
+
+<footer>
+    <p><strong>KoLik Ku</strong> © 2026 | Telur Masin Premium Kuching</p>
+    <p>Hubungi: <strong>010-581 2428</strong></p>
+  </footer>
+
+<script>
+    // Data Tray
+    const trays = [
+      { qty: 1, biji: 30, harga: 45 },
+      { qty: 2, biji: 60, harga: 85 },
+      { qty: 3, biji: 90, harga: 120 },
+      { qty: 4, biji: 120, harga: 150 },
+      { qty: 5, biji: 150, harga: 175 }
+    ];
+
+    let selectedTray = null;
+
+    // Render Tray Options
+    function renderTrays() {
+      const container = document.getElementById('tray-options');
+      container.innerHTML = '';
+
+      trays.forEach((tray, index) => {
+        const card = document.createElement('div');
+        card.className = 'tray-card';
+        card.innerHTML = `
+          <h3>${tray.qty} Tray</h3>
+          <p>${tray.biji} biji telur masin</p>
+          <div class="price">RM ${tray.harga}</div>
+          <small style="color:#854d0e;">RM ${(tray.harga / tray.biji).toFixed(2)} / biji</small>
+        `;
+
+        card.onclick = () => selectTray(index, card);
+        container.appendChild(card);
+      });
+    }
+
+    function selectTray(index, element) {
+      // Reset semua card
+      document.querySelectorAll('.tray-card').forEach(el => el.classList.remove('selected'));
+      
+      // Pilih card ini
+      element.classList.add('selected');
+      
+      selectedTray = trays[index];
+
+      // Isi borang
+      document.getElementById('selected-tray').value = `${selectedTray.qty} Tray (${selectedTray.biji} biji)`;
+      document.getElementById('total-amount').textContent = selectedTray.harga;
+
+      // Tunjukkan borang
+      document.getElementById('order-form').classList.add('active');
+      
+      // Scroll ke borang
+      document.getElementById('order-form').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Hantar ke WhatsApp
+    function hantarKeWhatsApp() {
+      if (!selectedTray) {
+        alert("Sila pilih jumlah tray dahulu.");
+        return;
+      }
+
+      const nama = document.getElementById('nama').value.trim();
+      const telefon = document.getElementById('telefon').value.trim();
+      const alamat = document.getElementById('alamat').value.trim();
+      const catatan = document.getElementById('catatan').value.trim();
+
+      if (!nama || !telefon || !alamat) {
+        alert("Sila isi Nama, No. Telefon & Alamat penghantaran.");
+        return;
+      }
+
+      const message = encodeURIComponent(
+`Salam KoLik Ku!
+
+Saya ingin tempah:
+
+📦 Jumlah: ${selectedTray.qty} Tray (${selectedTray.biji} biji)
+💰 Jumlah Bayaran: RM ${selectedTray.harga}
+
+Nama: ${nama}
+No. Telefon: ${telefon}
+Alamat: ${alamat}
+
+Catatan: ${catatan || "-"}`
+
+      );
+
+      const whatsappURL = `https://wa.me/60105812428?text=${message}`;
+      window.open(whatsappURL, '_blank');
+    }
+
+    // Initialize
+    window.onload = function() {
+      renderTrays();
+    };
+  </script>
+</body>
+</html>
